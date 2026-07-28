@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fórmula 1 - Pasión sobre ruedas</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <h1>🏎️ Fórmula 1</h1>
+      <p class="subtitle">La velocidad, la estrategia y la pasión que me atrapan</p>
+    </div>
+    <nav class="navbar">
+      <a href="#introduccion">Introducción</a>
+      <a href="#galeria">Galería</a>
+      <a href="#formulario">Dejá tu comentario</a>
+      <a href="#backend">Comentarios de la comunidad</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="introduccion" class="section">
+      <h2>¿Por qué me apasiona la Fórmula 1?</h2>
+      <p>
+        La Fórmula 1 es la categoría más alta del automovilismo mundial. Cada fin de semana de
+        Gran Premio combina ingeniería de punta, estrategia de equipo y pilotos que llevan sus
+        monoplazas al límite a más de 300 km/h. Me apasiona porque es mucho más que una carrera:
+        detrás de cada vuelta rápida hay meses de trabajo en el túnel de viento, decisiones de
+        estrategia que se toman en fracciones de segundo y una rivalidad histórica entre
+        escuderías que lleva más de 70 años.
+      </p>
+      <p>
+        En esta página comparto una pequeña galería de imágenes relacionadas con el deporte y un
+        espacio donde cualquier visitante puede dejar su comentario u opinión sobre la temporada,
+        un piloto o un Gran Premio favorito.
+      </p>
+    </section>
+
+    <section id="galeria" class="section">
+      <h2>Galería</h2>
+      <p class="galeria-nota">
+        Fotos reales de Fórmula 1, con licencia libre de Wikimedia Commons (crédito al pie de cada imagen).
+      </p>
+      <div class="galeria">
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/2021_US_GP%2C_Tsunoda.jpg/500px-2021_US_GP%2C_Tsunoda.jpg" alt="Yuki Tsunoda en el desfile de pilotos, GP de Estados Unidos 2021" loading="lazy" />
+          <figcaption>Desfile de pilotos, GP de EE. UU. 2021 — foto: Grahampurse (CC BY-SA 4.0)</figcaption>
+        </figure>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Alonso_Renault_Pitstop_Chinese_GP_2008.jpg/500px-Alonso_Renault_Pitstop_Chinese_GP_2008.jpg" alt="Pit stop de Fernando Alonso, GP de China 2008" loading="lazy" />
+          <figcaption>Pit stop, GP de China 2008 — foto: Bert van Dijk (CC BY-SA 2.0)</figcaption>
+        </figure>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Aerial_view_of_Motorsport_race_track_Circuit_Zandvoort_Formula_one_%2840889997713%29.jpg/500px-Aerial_view_of_Motorsport_race_track_Circuit_Zandvoort_Formula_one_%2840889997713%29.jpg" alt="Vista aérea del circuito de Zandvoort" loading="lazy" />
+          <figcaption>Circuito de Zandvoort — foto: dronepicr (CC BY 2.0)</figcaption>
+        </figure>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Hamilton_helmet_2007.jpg/500px-Hamilton_helmet_2007.jpg" alt="Casco de Lewis Hamilton, 2007" loading="lazy" />
+          <figcaption>Casco de piloto (Hamilton, 2007) — foto: Martin Pettitt (CC BY 2.0)</figcaption>
+        </figure>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Podium_2008_Australia.jpg/500px-Podium_2008_Australia.jpg" alt="Podio del GP de Australia 2008" loading="lazy" />
+          <figcaption>Podio, GP de Australia 2008 — foto: Eugene Flores (CC BY 2.0)</figcaption>
+        </figure>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/F1_chequered_flag.svg/500px-F1_chequered_flag.svg.png" alt="Bandera a cuadros de Fórmula 1" loading="lazy" />
+          <figcaption>Bandera a cuadros — dominio público</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="formulario" class="section">
+      <h2>Sección interactiva: dejá tu comentario</h2>
+      <p>
+        ¿Qué opinás de la última carrera, de un piloto o de un Gran Premio? Completá el
+        formulario y tu comentario se va a guardar y mostrar en la sección de abajo.
+      </p>
+      <form id="form-comentario" class="formulario" novalidate>
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" maxlength="50" required />
+
+        <label for="texto">Comentario</label>
+        <textarea
+          id="texto"
+          name="texto"
+          rows="4"
+          maxlength="300"
+          placeholder="¿Qué opinás de la última carrera? ¿Cuál es tu piloto favorito?"
+          required
+        ></textarea>
+
+        <button type="submit">Enviar comentario</button>
+        <p id="mensaje-error" class="mensaje-error" hidden></p>
+      </form>
+    </section>
+
+    <section id="backend" class="section">
+      <h2>Integración de backend: comentarios de la comunidad</h2>
+      <p>
+        Estos comentarios se guardan en el servidor (Node.js + Express) y se piden y muestran acá
+        de forma dinámica, sin recargar la página, cada vez que alguien envía uno nuevo.
+      </p>
+      <div id="lista-comentarios" class="lista-comentarios">
+        <p class="cargando">Cargando comentarios...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Proyecto de aplicación - Desarrollo Web | Temática: Fórmula 1</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "f1-fan-page",
+  "version": "1.0.0",
+  "description": "Pagina personal sobre Formula 1 - Proyecto final Desarrollo Web",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
